@@ -5,7 +5,7 @@ class SquareTurtle(Node):
     def __init__(self):
         super().__init__('square_turtle')
         self.publisher=self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
-        self.timer=self.create_timer(2.0,self.move_turtle)
+        self.timer=self.create_timer(1.0,self.move_turtle)
         self.side_count=0
         self.step_count=0
     def move_turtle(self):
@@ -15,7 +15,7 @@ class SquareTurtle(Node):
                 msg.linear.x = 1.0
                 self.step_count+=1
             else:
-                msg.angular.z = 0.78
+                msg.angular.z = 1.57
                 self.step_count=0
                 self.side_count+=1
             self.publisher.publish(msg)
